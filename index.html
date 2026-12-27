@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clara &amp; Julian | Wedding Celebration</title>
-  <!-- Google Fonts for Vintage & Romantic Typography -->
+  <title>Forever &amp; Always | Wedding Celebration</title>
+  <!-- Google Fonts for Romantic Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --ivory: #faf7f2;
+      --ivory: #fdfbf7;
       --cream: #f5efe6;
       --blush: #f7dbe2;
       --ribbon-pink: #eab6c3;
       --ribbon-dark: #d18c9e;
       --gold: #c9a96e;
-      --text-dark: #3f3830;
-      --text-soft: #7d7365;
+      --text-dark: #5a464c;
+      --text-soft: #8a7279;
       --white: #ffffff;
     }
 
@@ -37,117 +37,118 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
     }
 
     /* ========================================
-       VINTAGE LACE & BLACK BOW HEADER FRAME
+       ANIMATED SPARKLES (HEADER & PAGES)
        ======================================== */
-    .vintage-header-wrap {
-      padding: 2.2rem 1rem 1.5rem;
-      background-color: #faf7f2;
-      border-bottom: 2px dashed #e3dbcc;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
     }
 
-    .lace-banner-frame {
-      position: relative;
-      width: 100%;
-      max-width: 960px;
-      padding: 26px;
-      background-color: #f9f6ee;
-      border-radius: 10px;
-      background-image:
-        radial-gradient(circle at 12px 12px, transparent 6px, #e3dbcc 6.5px, #e3dbcc 10px, transparent 10.5px),
-        radial-gradient(circle at 12px 12px, #e3dbcc 2px, transparent 2.5px);
-      background-size: 24px 24px;
-      background-position: -12px -12px;
-      box-shadow:
-        inset 0 0 0 2px #d8cfc0,
-        0 6px 20px rgba(74, 65, 55, 0.08);
+    .header-sparkle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
     }
 
-    .lace-banner-frame::before {
+    .sparkle {
+      position: absolute;
+      display: block;
+      width: var(--size, 14px);
+      height: var(--size, 14px);
+      opacity: 0;
+      animation: twinkle var(--duration, 3.2s) ease-in-out var(--delay, 0s) infinite;
+      filter: drop-shadow(0 0 6px rgba(235, 198, 128, 0.75));
+    }
+
+    .sparkle::before,
+    .sparkle::after {
       content: "";
       position: absolute;
-      inset: 4px;
-      border: 2px dotted #cfc5b4;
-      border-radius: 8px;
-      pointer-events: none;
+      inset: 0;
+      background: radial-gradient(circle, #fffdf7 0%, #f3d9a4 45%, rgba(201, 169, 110, 0) 75%);
     }
 
-    .banner-inner {
-      position: relative;
-      background-color: #f8f5ec;
-      border: 2px solid #756b5d;
-      padding: 6px;
-      background-image:
-        radial-gradient(circle at 50% 50%, rgba(213, 204, 189, 0.25) 0%, transparent 60%),
-        repeating-linear-gradient(
-          45deg,
-          rgba(213, 204, 189, 0.08) 0px,
-          rgba(213, 204, 189, 0.08) 2px,
-          transparent 2px,
-          transparent 16px
-        );
+    /* 4-point star sparkle shape */
+    .sparkle::before {
+      clip-path: polygon(
+        50% 0%, 60% 40%, 100% 50%, 60% 60%,
+        50% 100%, 40% 60%, 0% 50%, 40% 40%
+      );
     }
 
-    .banner-inner-border {
+    .sparkle::after {
+      transform: rotate(45deg) scale(0.55);
+      clip-path: polygon(
+        50% 0%, 60% 40%, 100% 50%, 60% 60%,
+        50% 100%, 40% 60%, 0% 50%, 40% 40%
+      );
+      opacity: 0.7;
+    }
+
+    .sparkle.blush::before,
+    .sparkle.blush::after {
+      background: radial-gradient(circle, #ffffff 0%, #f7cdd8 48%, rgba(234, 182, 195, 0) 78%);
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.35) rotate(0deg);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.15) rotate(22deg);
+      }
+    }
+
+    /* Ensure main content sits cleanly above background sparkles */
+    header, main, footer {
       position: relative;
-      border: 1px solid #968b7c;
-      padding: 3.2rem 1.5rem 2.2rem;
+      z-index: 2;
+    }
+
+    /* ========================================
+       HEADER & NAVIGATION (ORIGINAL STYLE)
+       ======================================== */
+    header {
       text-align: center;
-      background: radial-gradient(ellipse at center, rgba(255,255,255,0.45) 0%, rgba(248,245,236,0.2) 100%);
+      padding: 2.5rem 1rem 1.5rem;
+      background: linear-gradient(180deg, #fff5f7 0%, rgba(253,251,247,0.92) 100%);
+      border-bottom: 2px dashed var(--blush);
+      position: relative;
+      overflow: hidden;
     }
 
-    .black-satin-bow {
-      position: absolute;
-      top: -28px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 280px;
-      max-width: 78%;
-      height: auto;
-      z-index: 10;
-      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.22));
-      pointer-events: none;
+    header > *:not(.header-sparkle-layer) {
+      position: relative;
+      z-index: 2;
     }
 
-    .flourish-svg {
-      width: 150px;
-      height: 22px;
-      margin: 0.25rem auto;
-      display: block;
-      fill: #8c8171;
-      opacity: 0.85;
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      color: var(--ribbon-dark);
+      text-shadow: 2px 2px 0px #fff, 3px 3px 6px rgba(209, 140, 158, 0.25);
+      line-height: 1.1;
     }
 
-    .banner-names {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      font-weight: 600;
-      color: #3f3830;
-      line-height: 1.05;
-      letter-spacing: 0.5px;
-      margin: 0.2rem 0;
-    }
-
-    .banner-names .amp {
-      display: block;
-      font-size: 0.65em;
-      font-weight: 400;
-      color: #6b6154;
-      margin: -0.1em 0;
-    }
-
-    .banner-date {
+    .wedding-date {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
+      font-size: 1.2rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #7d7365;
-      margin-top: 0.7rem;
+      color: var(--text-soft);
+      margin-top: 0.4rem;
     }
 
     nav {
@@ -631,24 +632,14 @@
       opacity: 1;
       transform: translateY(0);
     }
-
-    @media (max-width: 600px) {
-      .lace-banner-frame {
-        padding: 18px;
-      }
-      .banner-inner-border {
-        padding: 2.8rem 1rem 1.8rem;
-      }
-      .black-satin-bow {
-        top: -22px;
-        width: 210px;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <!-- Hidden SVG Definition for Pink Satin Bow on Photo Cards -->
+  <!-- Floating Sparkles Across All Pages -->
+  <div class="sparkle-layer" id="pageSparkles" aria-hidden="true"></div>
+
+  <!-- Hidden SVG Definition for the Big Satin Ribbon Bow -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <linearGradient id="satinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -673,81 +664,11 @@
     </defs>
   </svg>
 
-  <!-- Vintage Lace & Black Bow Header -->
-  <header class="vintage-header-wrap">
-    <div class="lace-banner-frame">
-      <div class="banner-inner">
-        <div class="banner-inner-border">
-
-          <!-- Black Satin Bow SVG -->
-          <svg class="black-satin-bow" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="blkSilk" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#4e4e4e"/>
-                <stop offset="40%" stop-color="#222222"/>
-                <stop offset="100%" stop-color="#0f0f0f"/>
-              </linearGradient>
-              <linearGradient id="blkShine" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#7a7a7a" stop-opacity="0.7"/>
-                <stop offset="100%" stop-color="#1a1a1a" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Flowing Left Tail -->
-            <path d="M168,38 C135,40 110,18 82,36 C56,52 46,84 18,98 L36,92 L34,106 C62,90 74,58 98,46 C122,34 146,52 172,44 Z"
-                  fill="url(#blkSilk)" stroke="#111" stroke-width="1"/>
-            <path d="M158,39 C130,38 110,24 88,36 C74,44 64,58 54,70 C68,58 80,44 96,39 C116,32 138,44 158,39 Z"
-                  fill="url(#blkShine)"/>
-
-            <!-- Flowing Right Tail -->
-            <path d="M192,38 C225,40 250,18 278,36 C304,52 314,84 342,98 L324,92 L326,106 C298,90 286,58 262,46 C238,34 214,52 188,44 Z"
-                  fill="url(#blkSilk)" stroke="#111" stroke-width="1"/>
-            <path d="M202,39 C230,38 250,24 272,36 C286,44 296,58 306,70 C292,58 280,44 264,39 C244,32 222,44 202,39 Z"
-                  fill="url(#blkShine)"/>
-
-            <!-- Left Bow Loop -->
-            <path d="M174,34 C146,4 114,4 116,30 C118,52 150,48 174,38 Z"
-                  fill="url(#blkSilk)" stroke="#111" stroke-width="1.2"/>
-            <path d="M166,30 C144,12 126,14 128,26 C130,34 150,34 166,32 Z"
-                  fill="url(#blkShine)"/>
-
-            <!-- Right Bow Loop -->
-            <path d="M186,34 C214,4 246,4 244,30 C242,52 210,48 186,38 Z"
-                  fill="url(#blkSilk)" stroke="#111" stroke-width="1.2"/>
-            <path d="M194,30 C216,12 234,14 232,26 C230,34 210,34 194,32 Z"
-                  fill="url(#blkShine)"/>
-
-            <!-- Center Knot -->
-            <rect x="170" y="24" width="20" height="19" rx="7" fill="url(#blkSilk)" stroke="#111" stroke-width="1.2"/>
-            <rect x="173" y="26" width="14" height="6" rx="3" fill="url(#blkShine)"/>
-          </svg>
-
-          <!-- Top Ornamental Flourish -->
-          <svg class="flourish-svg" viewBox="0 0 200 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M100,2 C96,10 88,12 76,12 C66,12 60,18 52,18 C46,18 42,14 44,10 C46,6 52,8 50,12 M100,2 C104,10 112,12 124,12 C134,12 140,18 148,18 C154,18 158,14 156,10 C154,6 148,8 150,12 M100,6 C94,16 84,22 72,20 M100,6 C106,16 116,22 128,20"
-                  fill="none" stroke="#8c8171" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="100" cy="4" r="2.2"/>
-          </svg>
-
-          <!-- Couple Names -->
-          <h1 class="banner-names">
-            Clara
-            <span class="amp">&amp;</span>
-            Julian
-          </h1>
-
-          <!-- Bottom Ornamental Flourish -->
-          <svg class="flourish-svg" style="transform: rotate(180deg);" viewBox="0 0 200 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M100,2 C96,10 88,12 76,12 C66,12 60,18 52,18 C46,18 42,14 44,10 C46,6 52,8 50,12 M100,2 C104,10 112,12 124,12 C134,12 140,18 148,18 C154,18 158,14 156,10 C154,6 148,8 150,12 M100,6 C94,16 84,22 72,20 M100,6 C106,16 116,22 128,20"
-                  fill="none" stroke="#8c8171" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="100" cy="4" r="2.2"/>
-          </svg>
-
-          <div class="banner-date">June 14, 2027 &bull; Celebrating Our Forever</div>
-
-        </div>
-      </div>
-    </div>
+  <!-- Header (Restored Original Style + Animated Sparkles) -->
+  <header>
+    <div class="header-sparkle-layer" id="headerSparkles" aria-hidden="true"></div>
+    <div class="couple-names">Clara &amp; Julian</div>
+    <div class="wedding-date">June 14, 2027 &bull; Celebrating Our Forever</div>
 
     <nav>
       <button class="nav-btn active" onclick="switchPage('home', this)">Our Photos</button>
@@ -976,6 +897,36 @@
   <div class="toast" id="toast">Your wedding wish has been added!</div>
 
   <script>
+    // Generate twinkling sparkles in the header and across all pages
+    function createSparkles(containerId, count, minSize, maxSize) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('span');
+        star.className = Math.random() > 0.45 ? 'sparkle' : 'sparkle blush';
+        const size = (Math.random() * (maxSize - minSize) + minSize).toFixed(1);
+        const top = (Math.random() * 94 + 3).toFixed(2);
+        const left = (Math.random() * 96 + 2).toFixed(2);
+        const duration = (Math.random() * 2.8 + 2.2).toFixed(2);
+        const delay = (Math.random() * 4.5).toFixed(2);
+
+        star.style.cssText = `
+          --size: ${size}px;
+          --duration: ${duration}s;
+          --delay: ${delay}s;
+          top: ${top}%;
+          left: ${left}%;
+        `;
+        container.appendChild(star);
+      }
+    }
+
+    createSparkles('headerSparkles', 18, 10, 20);
+    createSparkles('pageSparkles', 28, 9, 18);
+
+    // Page Navigation Switcher
     function switchPage(pageId, btnElement) {
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
       document.getElementById(pageId).classList.add('active');
@@ -1004,6 +955,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
+    // Wishes Wall
     const defaultWishes = [
       {
         name: "Sophie Laurent",
@@ -1021,10 +973,7 @@
 
     function getWishes() {
       const saved = localStorage.getItem('weddingWishes');
-      if (saved) {
-        return JSON.parse(saved);
-      }
-      return defaultWishes;
+      return saved ? JSON.parse(saved) : defaultWishes;
     }
 
     function saveWishes(wishes) {
