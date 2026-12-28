@@ -26,20 +26,105 @@
 
     body {
       font-family: 'Lato', sans-serif;
-      background-color: #E8E3DA;
+      /* Background gradasi gold ke biru navy */
+      background: linear-gradient(135deg, #D4AF37 0%, #9E7B3B 30%, #1B3352 68%, #0A192F 100%);
+      background-attachment: fixed;
       color: var(--text-dark);
       line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      padding: 15px 0 30px;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
+    /* Animated Sparkles Container */
+    .sparkles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+      animation: twinkle 4s ease-in-out infinite;
+    }
+
+    .sparkle::before,
+    .sparkle::after {
+      content: '';
+      position: absolute;
+      background: radial-gradient(circle, #FFF8DC 20%, #F5D77F 60%, transparent 100%);
+      border-radius: 50%;
+    }
+
+    /* Bentuk kilauan bintang 4 sudut */
+    .sparkle::before {
+      top: 0;
+      left: 50%;
+      width: 2.5px;
+      height: 100%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 10px 2px rgba(255, 223, 128, 0.85);
+    }
+
+    .sparkle::after {
+      left: 0;
+      top: 50%;
+      width: 100%;
+      height: 2.5px;
+      transform: translateY(-50%);
+      box-shadow: 0 0 10px 2px rgba(255, 223, 128, 0.85);
+    }
+
+    .sparkle.sm { width: 8px; height: 8px; }
+    .sparkle.lg { width: 20px; height: 20px; }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(0deg);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.1) rotate(45deg);
+      }
+    }
+
+    /* Posisi & delay masing-masing sparkle di area sekeliling proposal */
+    .sp-1  { top: 6%;  left: 4%;  animation-delay: 0s;    animation-duration: 3.6s; }
+    .sp-2  { top: 14%; left: 10%; animation-delay: 1.1s;  animation-duration: 4.5s; }
+    .sp-3  { top: 26%; left: 3%;  animation-delay: 2.2s;  animation-duration: 3.8s; }
+    .sp-4  { top: 42%; left: 7%;  animation-delay: 0.7s;  animation-duration: 4.8s; }
+    .sp-5  { top: 58%; left: 2%;  animation-delay: 1.8s;  animation-duration: 3.5s; }
+    .sp-6  { top: 74%; left: 8%;  animation-delay: 2.9s;  animation-duration: 4.2s; }
+    .sp-7  { top: 88%; left: 4%;  animation-delay: 0.4s;  animation-duration: 4.0s; }
+    .sp-8  { top: 8%;  right: 5%; animation-delay: 0.9s;  animation-duration: 4.3s; }
+    .sp-9  { top: 18%; right: 11%; animation-delay: 2.0s; animation-duration: 3.4s; }
+    .sp-10 { top: 34%; right: 4%; animation-delay: 1.4s;  animation-duration: 4.7s; }
+    .sp-11 { top: 49%; right: 9%; animation-delay: 2.7s;  animation-duration: 3.9s; }
+    .sp-12 { top: 64%; right: 3%; animation-delay: 0.3s;  animation-duration: 4.4s; }
+    .sp-13 { top: 79%; right: 10%; animation-delay: 1.6s; animation-duration: 3.7s; }
+    .sp-14 { top: 92%; right: 6%; animation-delay: 2.5s;  animation-duration: 4.1s; }
+    .sp-15 { top: 3%;  left: 22%; animation-delay: 1.2s;  animation-duration: 3.6s; }
+    .sp-16 { top: 5%;  right: 20%; animation-delay: 0.5s; animation-duration: 4.2s; }
+    .sp-17 { top: 95%; left: 24%; animation-delay: 1.9s;  animation-duration: 3.8s; }
+    .sp-18 { top: 94%; right: 22%; animation-delay: 0.8s; animation-duration: 4.6s; }
+
     .page {
       width: 210mm;
       min-height: 297mm;
-      margin: 20px auto;
+      margin: 24px auto;
       background-color: var(--bg-cream);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), 0 0 25px rgba(212, 175, 55, 0.18);
       position: relative;
+      z-index: 1;
       overflow: hidden;
       padding: 20mm;
       display: flex;
@@ -171,7 +256,7 @@
       margin-bottom: 0;
     }
 
-    /* PRODUCT SHOWCASE */
+    /* PRODUCT SHOWCASE (Gambar Utuh & Proporsional) */
     .product-grid {
       display: flex;
       flex-direction: column;
@@ -181,15 +266,26 @@
 
     .product-card {
       display: flex;
+      align-items: stretch;
       background: var(--white);
       border: 1px solid rgba(197, 160, 89, 0.4);
       overflow: hidden;
     }
 
-    .product-card img {
+    .product-img-wrap {
       width: 48%;
-      height: 220px;
-      object-fit: cover;
+      background-color: #F4EFE6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      object-fit: contain;
       display: block;
     }
 
@@ -347,6 +443,10 @@
     @media print {
       body {
         background: none;
+        padding: 0;
+      }
+      .sparkles-layer {
+        display: none;
       }
       .page {
         margin: 0;
@@ -356,6 +456,28 @@
   </style>
 </head>
 <body>
+
+  <!-- LAYER ANIMATED SPARKLES -->
+  <div class="sparkles-layer" aria-hidden="true">
+    <span class="sparkle lg sp-1"></span>
+    <span class="sparkle sm sp-2"></span>
+    <span class="sparkle sp-3"></span>
+    <span class="sparkle lg sp-4"></span>
+    <span class="sparkle sm sp-5"></span>
+    <span class="sparkle sp-6"></span>
+    <span class="sparkle lg sp-7"></span>
+    <span class="sparkle sp-8"></span>
+    <span class="sparkle sm sp-9"></span>
+    <span class="sparkle lg sp-10"></span>
+    <span class="sparkle sm sp-11"></span>
+    <span class="sparkle sp-12"></span>
+    <span class="sparkle lg sp-13"></span>
+    <span class="sparkle sm sp-14"></span>
+    <span class="sparkle sm sp-15"></span>
+    <span class="sparkle sp-16"></span>
+    <span class="sparkle sm sp-17"></span>
+    <span class="sparkle lg sp-18"></span>
+  </div>
 
   <!-- HALAMAN 1: COVER -->
   <section class="page cover">
@@ -370,7 +492,7 @@
       <div class="cover-image-wrap">
         <img src="https://i.ibb.co.com/SwsC2hwT/1798216681986.jpg" alt="Trio Set 3D Islamic Calligraphy Frame" />
       </div>
-      <div class="cover-footer">Millie & Co. &nbsp;|&nbsp; JAKARTA SELATAN</div>
+      <div class="cover-footer">Millie &amp; Co. &nbsp;|&nbsp; JAKARTA SELATAN</div>
     </div>
   </section>
 
@@ -380,7 +502,7 @@
     <div>
       <div class="header-mini">
         <span>Corporate Eid Gift Proposal 2027</span>
-        <span>Millie & Co.</span>
+        <span>Millie &amp; Co.</span>
       </div>
 
       <div class="tagline">Executive Summary</div>
@@ -400,7 +522,9 @@
       <h2 class="section-title">Pilihan Koleksi</h2>
       <div class="product-grid">
         <div class="product-card">
-          <img src="https://i.ibb.co.com/SwsC2hwT/1798216681986.jpg" alt="Single Frame Edition Ka'bah" />
+          <div class="product-img-wrap">
+            <img src="https://i.ibb.co.com/SwsC2hwT/1798216681986.jpg" alt="Single Frame Edition Ka'bah" />
+          </div>
           <div class="product-info">
             <span class="badge">Single Edition</span>
             <h3>Single Frame — Ka'bah</h3>
@@ -410,7 +534,9 @@
         </div>
 
         <div class="product-card">
-          <img src="https://i.ibb.co.com/0yN2FYML/1798216681957.jpg" alt="Trio Set Edition Allah Ka'bah Muhammad" />
+          <div class="product-img-wrap">
+            <img src="https://i.ibb.co.com/0yN2FYML/1798216681957.jpg" alt="Trio Set Edition Allah Ka'bah Muhammad" />
+          </div>
           <div class="product-info">
             <span class="badge" style="background-color: var(--accent);">Best Value</span>
             <h3>Trio Set Edition</h3>
@@ -430,7 +556,7 @@
     <div>
       <div class="header-mini">
         <span>Penawaran Harga &amp; Pemesanan</span>
-        <span>Millie & Co.</span>
+        <span>Millie &amp; Co.</span>
       </div>
 
       <div class="tagline">Corporate Pricing</div>
